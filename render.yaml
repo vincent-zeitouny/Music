@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: still-music-api
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: waitress-serve --host=0.0.0.0 --port=$PORT --call server:create_app
+    healthCheckPath: /api/health
+    disk:
+      name: still-music-data
+      mountPath: /var/data/still
+      sizeGB: 10
+    envVars:
+      - key: STILL_DATA_DIR
+        value: /var/data/still
+      - key: STILL_HTTPS
+        value: "1"
+      - key: STILL_ORIGIN
+        sync: false
